@@ -174,6 +174,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      <AdsterraNative slot={1} />
 
       {/* About Game Section - Enhanced dispatchgame.net style */}
       <section className="container mx-auto px-4 py-16">
@@ -273,6 +274,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <AdsterraNative slot={2} />
 
       {/* Latest Guides Section - dispatchgame.net inspired */}
       <section className="bg-gradient-to-br from-gray-50 to-indigo-50 py-20">
@@ -310,6 +312,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <AdsterraNative slot={3} />
 
       {/* Tools & Resources Section - dispatchgame.net style */}
       <section className="container mx-auto px-4 py-20">
@@ -370,6 +373,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      <AdsterraNative slot={4} />
 
       {/* CTA Section */}
       <section className="relative bg-gradient-to-br from-slate-900 via-indigo-900 to-purple-900 text-white py-20 overflow-hidden">
@@ -422,7 +426,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <AdsterraNative />
     </div>
   )
 }
