@@ -1,3 +1,4 @@
+import AdsterraNative from "@/components/AdsterraNative";
 import Link from 'next/link'
 import { getAllPosts } from '@/lib/posts'
 import GuideCard from '@/components/GuideCard'
@@ -421,6 +422,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <AdsterraNative />
     </div>
   )
 }
