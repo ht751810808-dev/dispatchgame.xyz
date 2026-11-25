@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import Link from 'next/link'
 
+type GuidePageProps = { params: Promise<{ slug: string }> }
+
 export async function generateStaticParams() {
   const posts = await getAllPosts()
   return posts.map((post) => ({
@@ -10,8 +12,9 @@ export async function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug)
+export async function generateMetadata({ params }: GuidePageProps) {
+  const { slug } = await params
+  const post = await getPostBySlug(slug)
   if (!post) return {}
   
   return {
@@ -20,8 +23,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
-export default async function GuidePage({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug)
+export default async function GuidePage({ params }: GuidePageProps) {
+  const { slug } = await params
+  const post = await getPostBySlug(slug)
   
   if (!post) {
     notFound()
